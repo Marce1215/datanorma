@@ -71,7 +71,7 @@
     { "@type": "Question", "name": "¿Cuál es la diferencia entre diagnóstico e implementación?",
       "acceptedAnswer": { "@type": "Answer", "text": "El diagnóstico identifica las brechas y define el orden en que deben resolverse. La implementación produce los documentos y procedimientos que cierran cada brecha, y se contrata por separado según lo que el diagnóstico revele." } },
     { "@type": "Question", "name": "¿Cuándo entra en vigencia la Ley 21.719?",
-      "acceptedAnswer": { "@type": "Answer", "text": "El 1 de diciembre de 2026, fecha desde la cual la Agencia de Protección de Datos Personales puede fiscalizar y sancionar." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "El 15 de octubre de 2027, según la Ley 21.855 que postergó su inicio. Desde esa fecha la Agencia de Protección de Datos Personales puede fiscalizar y sancionar." } },
     { "@type": "Question", "name": "¿Cómo preparo a mi empresa para la primera evaluación?",
       "acceptedAnswer": { "@type": "Answer", "text": "Reúna el listado de sistemas donde hay datos personales, los contratos con proveedores que acceden a esos datos, y designe a quien conozca los procesos de cada área. Con eso el levantamiento toma unas tres horas." } }
   ]
@@ -390,7 +390,7 @@
           <div><b>Hoja de ruta</b><span>Acciones, responsables propuestos y plazos.</span></div>
         </div>
         <div class="tfoot">
-          <div class="k">Entrada en vigencia: 1 de diciembre de 2026</div>
+          <div class="k">Entrada en vigencia: 15 de octubre de 2027</div>
           <div class="d" id="cuenta">—</div>
         </div>
       </aside>
@@ -910,7 +910,7 @@
 <script>
   // Cuenta regresiva a la plena vigencia de la ley
   (function(){
-    const meta = new Date(2026, 11, 1);
+    const meta = new Date(2027, 9, 15);
     const hoy  = new Date(); hoy.setHours(0,0,0,0);
     const dias = Math.ceil((meta - hoy) / 86400000);
     const n = document.getElementById('cuenta');
