@@ -846,7 +846,11 @@
     </div>
 
     <div class="cont">
-      <form id="form">
+      <form id="form" method="post" action="https://formulario.datanorma.cl/">
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <label for="sitio">No complete este campo</label>
+          <input id="sitio" name="sitio" tabindex="-1" autocomplete="off">
+        </div>
         <div class="campo">
           <label for="nombre">Nombre</label>
           <input id="nombre" name="nombre" required>
@@ -876,7 +880,8 @@
           <textarea id="mensaje" name="mensaje" placeholder="Rubro, tamaño aproximado, y qué lo motiva a consultar."></textarea>
         </div>
         <button type="submit" class="cta" style="cursor:pointer">Enviar consulta</button>
-        <p class="nota">Al enviar se abrirá su programa de correo con el mensaje redactado. Los datos que comparta se usan solo para responder su consulta, conforme a nuestra <a href="privacidad.html">política de privacidad</a>.</p>
+        <p id="estado" role="status" style="margin:14px 0 0;font-weight:600"></p>
+        <p class="nota">Los datos que comparta se usan solo para responder su consulta, conforme a nuestra <a href="privacidad.html">política de privacidad</a>.</p>
       </form>
 
       <div class="directo">
@@ -922,19 +927,23 @@
     document.getElementById('anio').textContent = new Date().getFullYear();
   })();
 
-  // El formulario compone un correo: GitHub Pages no ejecuta código de servidor
-  document.getElementById('form').addEventListener('submit', function(e){
+  // Envía la consulta sin salir de la página. Si falla, ofrece el correo directo.
+  document.getElementById('form').addEventListener('submit', async function(e){
     e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const cuerpo =
-      'Nombre: ' + v('nombre') + '\n' +
-      'Empresa: ' + v('empresa') + '\n' +
-      'Correo: ' + v('email') + '\n' +
-      'Interés: ' + v('interes') + '\n\n' +
-      'Contexto:\n' + (v('mensaje') || '(sin detalle)');
-    window.location.href = 'mailto:contacto@datanorma.cl'
-      + '?subject=' + encodeURIComponent('Consulta desde datanorma.cl — ' + v('empresa'))
-      + '&body=' + encodeURIComponent(cuerpo);
+    const f = this, boton = f.querySelector('button[type=submit]'), estado = document.getElementById('estado');
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 20000);
+    boton.disabled = true; estado.style.color = ''; estado.textContent = 'Enviando…';
+    try{
+      const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}, signal:corte.signal});
+      const d = await r.json();
+      if(r.status === 400){ estado.style.color = 'var(--signal)'; estado.textContent = d.mensaje; return; }
+      if(!r.ok) throw 0;
+      f.reset();
+      estado.textContent = 'Recibimos su consulta. Le responderemos por correo.';
+    }catch(_){
+      estado.style.color = 'var(--signal)';
+      estado.innerHTML = 'No pudimos enviar su consulta. Escríbanos a <a href="mailto:contacto@datanorma.cl">contacto@datanorma.cl</a>.';
+    }finally{ clearTimeout(reloj); boton.disabled = false; }
   });
 </script>
 </body>
